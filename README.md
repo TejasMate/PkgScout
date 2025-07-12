@@ -1,157 +1,342 @@
-# WinGet Manifest Automation Tool
+# WinGet Manifest Generator Tool
 
-## Overview
+[![CI/CD Pipeline](https://github.com/TejasMate/WinGetManifestGeneratorTool/actions/workflows/ci.yml/badge.svg)](https://github.com/TejasMate/WinGetManifestGeneratorTool/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/TejasMate/WinGetManifestGeneratorTool/branch/main/graph/badge.svg)](https://codecov.io/gh/TejasMate/WinGetManifestGeneratorTool)
+[![PyPI version](https://badge.fury.io/py/winget-manifest-generator-tool.svg)](https://badge.fury.io/py/winget-manifest-generator-tool)
+[![Python Versions](https://img.shields.io/pypi/pyversions/winget-manifest-generator-tool.svg)](https://pypi.org/project/winget-manifest-generator-tool/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-This project is designed to automate the process of analyzing and updating packages in the Microsoft WinGet package repository. It provides tools for processing package manifests, analyzing version patterns, and generating update commands for packages with new versions available on GitHub.
+> **Professional generator tool for managing and updating WinGet package manifests with comprehensive monitoring and observability.**
 
-## Project Structure
+## 🚀 Features
 
-```
-WinGetManifestAutomationTool/
-├── .github/                       # GitHub configuration
-|   └── action.yml                 # Scheduled automation workflow
-|
-├── src/
-│   ├── PackageProcessor.py    # Main package processing functionality
-│   ├── GitHub.py              # GitHub integration and analysis pipeline
-│   ├── KomacCommandsGenerator.py # Generates komac update commands
-│   ├── requirements.txt           # Project dependencies
-│   ├── github/                # GitHub-specific modules
-│   │   ├── Filter.py          # Filtering logic for GitHub packages
-│   │   ├── GitHubPackageProcessor.py # GitHub package version analysis
-│   │   └── MatchSimilarURLs.py # URL pattern matching and processing
-│   └── utils/                 # Utility modules
-│       ├── token_manager.py   # GitHub API token rotation and management
-│       ├── unified_utils.py   # Common utilities for YAML and GitHub operations
-│       └── version_pattern_utils.py # Version pattern detection and analysis
-│
-├── package_blocklist.json         # Packages to exclude from processing
-├── README.md                      # Project documentation
-├── .gitignore
-└── LICENSE
-```
+### Core Functionality
+- **Automated Package Processing**: Streamlined workflow for updating WinGet package manifests
+- **GitHub Integration**: Seamless integration with GitHub repositories and release management
+- **Multi-source Support**: Handle packages from various sources and repositories
+- **Batch Processing**: Efficiently process multiple packages simultaneously
+- **Manifest Generation**: Automated generation of WinGet manifest files
 
-## Prerequisites
+### Enterprise-Grade Monitoring
+- **Structured Logging**: JSON-formatted logs with correlation tracking
+- **Comprehensive Metrics**: Performance monitoring with counters, gauges, and histograms
+- **Health Checks**: Automated system health monitoring and alerting
+- **Progress Tracking**: Real-time progress indicators with ETA calculation
 
-- Python 3.8 or higher
-- Git
-- GitHub API tokens (for accessing GitHub API)
+### Developer Experience
+- **CLI Interface**: Intuitive command-line interface with rich formatting
+- **Configuration Management**: Flexible configuration with environment-specific settings
+- **Extensible Architecture**: Plugin-friendly design for custom extensions
+- **Comprehensive Testing**: Full test suite with unit, integration, and E2E tests
 
-## Installation
+## 📦 Installation
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/tejasmate/winget-manifest-automation.git
-   cd winget-manifest-automation
-   ```
-
-2. Clone the WinGet packages repository:
-   ```bash
-   git clone --depth=1 --branch="master" https://github.com/microsoft/winget-pkgs.git
-   ```
-
-3. Install required dependencies:
-   ```bash
-   pip install -r src/requirements.txt
-   ```
-
-4. Set up GitHub API tokens as environment variables:
-   ```bash
-   # You can set multiple tokens for rotation
-   export TOKEN_1=your_github_token_1
-   export TOKEN_2=your_github_token_2
-   # etc.
-   ```
-
-## Usage
-
-The project workflow consists of three main steps:
-
-1. Process WinGet package manifests:
-   ```bash
-   python src/PackageProcessor.py
-   ```
-   This analyzes all package manifests in the WinGet repository, extracts version patterns, and creates CSV files with package information.
-
-2. Analyze GitHub repositories for latest versions:
-   ```bash
-   python src/GitHub.py
-   ```
-   This checks GitHub repositories for the latest versions of packages and compares them with the versions in WinGet.
-
-3. Generate update commands:
-   ```bash
-   python src/KomacCommandsGenerator.py
-   ```
-   This creates komac update commands for packages that have newer versions available on GitHub.
-
-## Core Components
-
-### PackageProcessor
-
-The `PackageProcessor` class is responsible for:
-- Scanning the WinGet repository for package manifests
-- Extracting package identifiers and version information
-- Analyzing version patterns and installer URLs
-- Generating CSV files with package information
-
-### GitHub Integration
-
-The GitHub integration components handle:
-- Connecting to GitHub API to retrieve release information
-- Analyzing version patterns in GitHub releases
-- Matching GitHub URLs with WinGet package URLs
-- Filtering packages based on various criteria
-
-### Token Manager
-
-The `TokenManager` class provides:
-- Rotation of GitHub API tokens to avoid rate limiting
-- Tracking of rate limit status for each token
-- Automatic selection of available tokens
-
-### Komac Commands Generator
-
-The `KomacCommandsGenerator` creates commands for the komac tool to update packages with new versions available on GitHub.
-
-## Data Flow
-
-1. Package manifests are processed from the WinGet repository
-2. Package information is saved to CSV files in the `data` directory
-3. GitHub analysis is performed on packages with GitHub URLs
-4. Filtered results are saved to CSV files
-5. Komac update commands are generated for packages with newer versions
-
-## Configuration
-
-### package_blocklist.json
-
-This file contains a list of package identifiers that should be excluded from processing. You can add or remove packages from this list as needed.
-
-### Environment Variables
-
-- `TOKEN_1`, `TOKEN_2`, etc.: GitHub API tokens for accessing the GitHub API
-
-## Troubleshooting
-
-### Rate Limiting
-
-If you encounter GitHub API rate limiting issues:
-- Add more GitHub API tokens to increase the available request quota
-- Reduce the number of packages processed in a single run
-- Implement longer delays between API requests
-
-### Missing Dependencies
-
-If you encounter import errors, ensure all required packages are installed:
+### From PyPI (Recommended)
 ```bash
-pip install polars requests pyyaml
+pip install winget-manifest-generator-tool
 ```
 
-## Contributing
+### From Source
+```bash
+git clone https://github.com/TejasMate/WinGetManifestGeneratorTool.git
+cd WinGetManifestGeneratorTool
+pip install -e .
+```
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### Development Installation
+```bash
+git clone https://github.com/TejasMate/WinGetManifestGeneratorTool.git
+cd WinGetManifestGeneratorTool
+make dev-setup
+```
 
-## License
+## 🚀 Quick Start
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+### 1. Configuration
+```bash
+# Copy example configuration
+cp config/config.example.yaml config/config.yaml
+
+# Edit configuration for your environment
+wmat config-status
+```
+
+### 2. Health Check
+```bash
+# Verify system health
+wmat health
+```
+
+### 3. Process Packages
+```bash
+# Process specific packages
+wmat process --packages Microsoft.VSCode --packages Microsoft.PowerToys
+
+# Process all packages (dry run)
+wmat process --dry-run
+
+# Process with filtering
+wmat process --filter github
+```
+
+### 4. Monitor Operations
+```bash
+# View system metrics
+wmat metrics
+
+# Export health report
+wmat health --format json > health-report.json
+```
+
+## 🔄 Usage
+
+### Professional CLI (Recommended)
+
+The tool now provides a modern CLI interface for streamlined operations:
+
+```bash
+# Install the package
+pip install -e .
+
+# Check system health
+wmat health
+
+# Process packages with monitoring
+wmat process --packages Microsoft.VSCode --dry-run
+
+# View system metrics
+wmat metrics
+```
+
+### Legacy Workflow (Direct Script Execution)
+
+For users familiar with the original workflow, you can run the core scripts directly. The project workflow consists of three main steps:
+
+#### 1. Process WinGet Package Manifests
+```bash
+python src/winget_automation/PackageProcessor.py
+```
+This analyzes all package manifests in the WinGet repository, extracts version patterns, and creates CSV files with package information.
+
+#### 2. Analyze GitHub Repositories for Latest Versions
+```bash
+python src/winget_automation/GitHub.py
+```
+This checks GitHub repositories for the latest versions of packages and compares them with the versions in WinGet.
+
+#### 3. Generate Update Commands
+```bash
+python src/winget_automation/KomacCommandsGenerator.py
+```
+This creates komac update commands for packages that have newer versions available on GitHub.
+
+> **✅ Import Fix Applied**: All scripts now work correctly with both direct execution and module imports.
+
+#### Legacy Workflow with Monitoring
+You can enhance the legacy workflow with the new monitoring capabilities:
+
+```bash
+# Run with structured logging
+PYTHONPATH=src python scripts/test_monitoring.py
+
+# Process with configuration validation
+python scripts/test_config.py
+
+# Run the complete legacy workflow with monitoring
+python examples/integration_demo.py
+```
+
+### Migration Notes
+
+- **Script Paths**: Scripts moved from `src/` to `src/winget_automation/`
+- **Import Paths**: Updated for new package structure
+- **Configuration**: Enhanced YAML-based configuration system
+- **Monitoring**: All operations now include comprehensive monitoring
+- **Backwards Compatibility**: Original functionality preserved
+
+## 🏗️ Architecture
+
+```
+WinGet Manifest Generator Tool
+├── CLI Interface (Rich formatting, Click-based)
+├── Configuration Management (YAML-based, environment-aware)
+├── Package Processing Engine
+│   ├── GitHub Integration
+│   ├── Release Detection
+│   └── Manifest Generation
+├── Monitoring & Observability
+│   ├── Structured Logging (JSON, correlation IDs)
+│   ├── Metrics Collection (Prometheus-compatible)
+│   ├── Health Checks (System, API, Repository)
+│   └── Progress Tracking (Real-time, ETA calculation)
+└── Utilities & Extensions
+```
+
+## 📖 Documentation
+
+- **[User Guide](docs/user-guide/)** - Configuration and usage instructions
+- **[Legacy Migration Guide](docs/user-guide/LEGACY_MIGRATION.md)** - Transition from original scripts
+- **[API Documentation](docs/api/)** - Detailed API reference
+- **[Development Guide](docs/development/)** - Contributing and development setup
+- **[Examples](examples/)** - Code examples and integration patterns
+
+## 🛠️ Development
+
+### Prerequisites
+- Python 3.8+
+- Git
+- Make (optional, for convenience commands)
+
+### Setup Development Environment
+```bash
+# Clone repository
+git clone https://github.com/TejasMate/WinGetManifestGeneratorTool.git
+cd WinGetManifestGeneratorTool
+
+# Setup development environment
+make dev-setup
+
+# Run tests
+make test
+
+# Run linting and formatting
+make check
+```
+
+### Project Structure
+```
+├── src/winget_automation/     # Main package
+│   ├── cli.py                 # Command-line interface
+│   ├── config/                # Configuration management
+│   ├── monitoring/            # Monitoring and observability
+│   ├── github/                # GitHub integration
+│   └── utils/                 # Utility functions
+├── tests/                     # Test suite
+├── docs/                      # Documentation
+├── scripts/                   # Development scripts
+├── examples/                  # Usage examples
+└── config/                    # Configuration files
+```
+
+### Available Commands
+```bash
+make help                   # Show all available commands
+make test                   # Run test suite
+make lint                   # Run code linting
+make format                 # Format code
+make build                  # Build package
+make clean                  # Clean build artifacts
+make docs                   # Generate documentation
+make demo                   # Run integration demo
+```
+
+## 🔧 Configuration
+
+The tool uses YAML-based configuration with environment-specific overrides:
+
+```yaml
+# config/config.yaml
+github:
+  api_url: "https://api.github.com"
+  tokens:
+    - "your-github-token"
+  
+processing:
+  batch_size: 10
+  concurrent_workers: 4
+  
+monitoring:
+  logging:
+    level: "INFO"
+    structured: true
+  health_checks:
+    enabled: true
+    interval: 60
+```
+
+See [Configuration Guide](docs/user-guide/CONFIGURATION.md) for detailed setup instructions.
+
+## 📊 Monitoring
+
+### Structured Logging
+```python
+from winget_automation.monitoring import get_logger
+
+logger = get_logger(__name__)
+logger.info("Processing package", package="Microsoft.VSCode", version="1.85.0")
+```
+
+### Metrics Collection
+```python
+from winget_automation.monitoring import get_metrics_collector, timer
+
+metrics = get_metrics_collector()
+metrics.increment_counter("packages.processed")
+
+with timer("api_request_duration"):
+    # Your API call here
+    pass
+```
+
+### Health Monitoring
+```bash
+# Check system health
+wmat health
+
+# Programmatic health checks
+from winget_automation.monitoring import check_all_health
+health_results = check_all_health()
+```
+
+## 🐳 Docker Support
+
+### Development
+```bash
+# Start development environment
+docker-compose up winget-automation
+
+# Run with monitoring
+docker-compose up
+```
+
+### Production
+```bash
+# Build production image
+docker build --target production -t winget-automation .
+
+# Run container
+docker run -v $(pwd)/config:/app/config winget-automation wmat health
+```
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+
+### Quick Contribution Setup
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Make your changes and add tests
+4. Run the test suite: `make test`
+5. Submit a pull request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Microsoft WinGet team for the package manager
+- GitHub for excellent API and platform support
+- Python community for amazing libraries and tools
+
+## 📞 Support
+
+- **Issues**: [GitHub Issues](https://github.com/TejasMate/WinGetManifestGeneratorTool/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/TejasMate/WinGetManifestGeneratorTool/discussions)
+- **Documentation**: [docs/](docs/)
+
+---
+
+<div align="center">
+  <strong>Made with ❤️ for the WinGet community</strong>
+</div>
