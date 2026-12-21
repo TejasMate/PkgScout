@@ -68,7 +68,7 @@ pkgscout apply --yes                                  # submit pull requests
 pkgscout apply --status --json                        # inspect open/merged/failed PR states
 ```
 
-Full pipeline details: [docs/how-it-works.md](docs/how-it-works.md).
+Full pipeline details: [docs/how-it-works.md](docs/how-it-works.md). What comes next: [docs/roadmap.md](docs/roadmap.md).
 
 ## Development
 
